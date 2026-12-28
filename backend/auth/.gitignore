@@ -1,0 +1,3 @@
+# Local SQLite database (never commit user data)
+data/
+*.db
