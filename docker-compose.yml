@@ -1,0 +1,27 @@
+# Runs every backend service. Start with:  docker compose up --build
+services:
+  auth-service:
+    build: ./backend/auth-service
+    ports: ["8001:8001"]
+    environment:
+      AUTH_SECRET: ${AUTH_SECRET:-change-me-dev-only}
+    volumes: ["auth-data:/app/auth/data"]
+
+  recommendation-service:
+    build: ./backend/recommendation-service
+    ports: ["8002:8002"]
+
+  misconception-service:
+    build: ./backend/misconception-service
+    ports: ["8003:8003"]
+
+  feedback-service:
+    build: ./backend/feedback-service
+    ports: ["8004:8004"]
+
+  knowledge-service:
+    build: ./backend/knowledge-service
+    ports: ["8005:8005"]
+
+volumes:
+  auth-data:
